@@ -1,0 +1,21 @@
+services:
+  dev:
+    privileged: true
+    command: sleep infinity          # keep the container alive for VS Code
+    image: mcr.microsoft.com/devcontainers/base:alpine
+    volumes:
+      - ../..:/workspaces,Z
+    environment:
+      ANTHROPIC_BASE_URL: http://keyproxy:8080
+      ANTHROPIC_API_KEY: dummy-replaced-by-keyproxy
+    depends_on:
+      - keyproxy
+  keyproxy:
+    image: docker.io/library/nginx:alpine
+    restart: unless-stopped
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:?set ANTHROPIC_API_KEY on the host}
+      NGINX_ENVSUBST_FILTER: ANTHROPIC_    # only substitute this variable in the template
+    volumes:
+      - ./keyproxy/default.conf.template:/etc/nginx/templates/default.conf.template:ro
+    # no "ports:" on purpose: reachable only from the compose network, not from your host/LAN
