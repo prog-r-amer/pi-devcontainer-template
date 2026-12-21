@@ -1,6 +1,6 @@
 {
   "id": "pi-devcontainer",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "name": "Devcontainer for Pi Coding agent",
   "description": "Workspace container plus a keyproxy sidecar via Docker Compose",
   "documentationURL": "https://github.com/prog-r-amer/pi-devcontainer-template",

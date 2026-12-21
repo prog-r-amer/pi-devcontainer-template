@@ -1,10 +1,11 @@
 {
-  "name": "${templateOption:projectName}",
+  "name": "${templateoption:projectname}",
   "dockerComposeFile": "compose.yml",
   "service": "dev",
   "runServices": ["dev", "keyproxy"],
   "shutdownAction": "stopCompose",
   "remoteUser": "vscode",
+  "initializeCommand": "echo \"PROJECT_NAME=${localWorkspaceFolderBasename}\" > \"${localWorkspaceFolder}/.devcontainer/.env\"",
   "postCreateCommand": {
     "pi-config": "mkdir -p ~/.pi/agent && echo '{\"providers\":{\"anthropic\":{\"baseUrl\":\"http://keyproxy:8080\"}}}' > ~/.pi/agent/models.json",
     "get-pi": "npm install -g --ignore-scripts @earendil-works/pi-coding-agent"
