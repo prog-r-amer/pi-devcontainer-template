@@ -2,7 +2,9 @@ services:
   dev:
     privileged: true
     command: sleep infinity          # keep the container alive for VS Code
-    image: mcr.microsoft.com/devcontainers/base:alpine
+    build:
+      context: .
+      dockerfile: Dockerfile
     volumes:
       - ../..:/workspaces,Z
     environment:
