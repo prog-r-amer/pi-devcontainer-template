@@ -4,9 +4,6 @@
   "service": "dev",
   "runServices": ["dev", "keyproxy"],
   "shutdownAction": "stopCompose",
-  "features": {
-    "ghcr.io/devcontainers/features/node:1": {}
-  },
   "remoteUser": "vscode",
   "postCreateCommand": {
     "pi-config": "mkdir -p ~/.pi/agent && echo '{\"providers\":{\"anthropic\":{\"baseUrl\":\"http://keyproxy:8080\"}}}' > ~/.pi/agent/models.json",
