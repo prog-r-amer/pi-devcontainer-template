@@ -5,8 +5,9 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+    userns_mode: "${USERNS_MODE:-}"
     volumes:
-      - ../..:/workspaces/${PROJECT_NAME}:Z
+      - ..:/workspaces/${PROJECT_NAME}:Z
     environment:
       ANTHROPIC_BASE_URL: http://keyproxy:8080
       ANTHROPIC_API_KEY: dummy-replaced-by-keyproxy
